@@ -1,3 +1,31 @@
+
+# Human Version, below this will be the scientific/technical version.
+
+Ok, so the idea of this codebase is to build a proof of concept for 
+graph-based memory retrieval for AI. The main motivation for this 
+is that AI models nowadays seem to require SO MUCH VRAM TO HANDLE LONG CONTEXTS, that it becomes impractical to use them. As one of the
+people facing this issue (as a user of an Acer Nitro 5 with 4GB of VRAM), I wanted to find a way to solve this issue, or at least 
+give someone else the tools they need to solve it.
+
+How this works.
+
+So we all know TREES right? Those brown and green things that stick 
+out of the ground? basically kind of like that, but instead of leaves and branches, we have clusters of tokens. Clusters are formed by groups of tokens that are similar to one another, then they elect representative tokens, that act as summarizers and gateways to their respective clusters. When the model wants to retrieve info from the graph memory, it asks the RTs, and they give them the tokens in their cluster. This way, hopefully we don't need 10000GB of VRAM to run a 2B parameter model on a 5K token document. 
+
+THIS IS STILL ONLY A WORK IN PROGRESS.
+
+
+## Results (Proof of Concept)
+
+Baseline (Naive Truncation): 0% accuracy
+Graph Memory System: 20% accuracy
+Accuracy Delta: +20%
+Latency: 3.22x (acceptable tradeoff for accuracy-critical tasks)
+Clusters: 203 | Coverage: 70%
+
+Full benchmark at 20k-40k-60k token depths pending compute access.
+
+
 # Graph Memory Architecture — Proof of Concept
 
 Long-context memory system that sits on top of a pretrained language model. Proves graph-based memory retrieval outperforms vanilla attention on long-context QA tasks.
